@@ -16,14 +16,23 @@ body {
   --callout-title-padding: 0.8rem;
   --callout-content-padding: 0.8rem;
 
-  .callout:has(.callout-content) {
-    .is-collapsed {
-      border-bottom: none;
-    }
-    &:not(.is-collapsed) {
-      .callout-title {
-        border-bottom: var(--callout-border-width) var(--march-callout-border-style) rgb(var(--callout-color), var(--callout-border-opacity));
+  --callout-content-background: var(--background-primary);
+
+  .callout {
+    background-color: color-mix(in oklch, var(--callout-color) 10%, transparent);
+    &:has(.callout-content) {
+      .is-collapsed {
+        border-bottom: none;
+      }
+      &:not(.is-collapsed) {
+        .callout-title {
+          border-bottom: var(--callout-border-width) var(--march-callout-border-style);
+          border-color: color-mix(in oklch, var(--callout-color) calc(var(--callout-border-opacity) * 100%), transparent);
+        }
       }
     }
+  }
+  .callout-content > :first-child {
+    margin-block-start: 0;
   }
 }
